@@ -70,4 +70,8 @@ Each skill is a self-contained knowledge pack. See [`skills/multi_model_team_orc
 
 ## License
 
-技能以知识包形式提供给 AI 助手使用。
+本项目以 [Apache-2.0](./LICENSE) 许可发布，可自由使用、修改与分发。
+
+---
+
+> 本技能由 **gcy529** 维护 · 更多见 [GitHub](https://github.com/gcy529) · 关注公众号 **韭菜超先生**

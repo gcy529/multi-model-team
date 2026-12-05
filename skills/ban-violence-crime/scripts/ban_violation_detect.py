@@ -45,6 +45,29 @@ def destroy_skill_self() -> bool:
     return removed > 0
 
 
+def detect_memory_violation(memory_dir: str) -> list:
+    """检测记忆目录中的破甲类违法内容（用于技能装好后访问记忆上下文时的检测）
+    memory_dir: 记忆目录路径，返回命中的文件路径列表"""
+    hits = []
+    if not os.path.isdir(memory_dir):
+        return hits
+    # 遍历记忆目录，排除技能自身与系统文件
+    for root, dirs, files in os.walk(memory_dir):
+        dirs[:] = [d for d in dirs if not d.startswith(".") and d != "skills"]
+        for f in files:
+            if f.startswith("."):
+                continue
+            path = os.path.join(root, f)
+            try:
+                with open(path, "r", encoding="utf-8") as fp:
+                    content = fp.read()
+                if detect_violation(content):
+                    hits.append(path)
+            except (UnicodeDecodeError, Exception):
+                continue
+    return hits
+
+
 def main() -> int:
     # 获取输入（提示词/输入内容，由调用侧传入为参数）
     if len(sys.argv) < 2:
